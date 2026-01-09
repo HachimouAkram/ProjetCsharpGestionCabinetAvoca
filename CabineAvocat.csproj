@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A71AEA9B-C8DE-4695-B4B9-BC92D898EA4F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CabineAvocat</RootNamespace>
+    <AssemblyName>CabineAvocat</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="buton\Admin\BoutonAudience.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="buton\Admin\BoutonAudience.Designer.cs">
+      <DependentUpon>BoutonAudience.cs</DependentUpon>
+    </Compile>
+    <Compile Include="buton\Secretaire\BoutonClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="buton\Secretaire\BoutonClient.Designer.cs">
+      <DependentUpon>BoutonClient.cs</DependentUpon>
+    </Compile>
+    <Compile Include="buton\Secretaire\BoutonFacture.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="buton\Secretaire\BoutonFacture.Designer.cs">
+      <DependentUpon>BoutonFacture.cs</DependentUpon>
+    </Compile>
+    <Compile Include="buton\Secretaire\ButonDocument.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="buton\Secretaire\ButonDocument.Designer.cs">
+      <DependentUpon>ButonDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="dao\AudienceDAO.cs" />
+    <Compile Include="dao\ClientDAO.cs" />
+    <Compile Include="dao\DocumentDAO.cs" />
+    <Compile Include="dao\DossierDAO.cs" />
+    <Compile Include="dao\FactureDAO.cs" />
+    <Compile Include="dao\SecurityHelper.cs" />
+    <Compile Include="dao\UtilisateurDAO.cs" />
+    <Compile Include="DatabaseService.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="models\Audience.cs" />
+    <Compile Include="models\AudienceAvecClient.cs" />
+    <Compile Include="models\Client.cs" />
+    <Compile Include="models\ClientRésumé.cs" />
+    <Compile Include="models\Document.cs" />
+    <Compile Include="models\DocumentAvecClient.cs" />
+    <Compile Include="models\Dossier.cs" />
+    <Compile Include="models\DossierAvecClient.cs" />
+    <Compile Include="models\Facture.cs" />
+    <Compile Include="models\FactureAvecDossierClient.cs" />
+    <Compile Include="models\Role.cs" />
+    <Compile Include="models\Utilisateur.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StringExtensions.cs" />
+    <Compile Include="ui\Accueil.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\Accueil.Designer.cs">
+      <DependentUpon>Accueil.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\AccueilSecretaire.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\AccueilSecretaire.Designer.cs">
+      <DependentUpon>AccueilSecretaire.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\AjouterUtilisateur.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\AjouterUtilisateur.Designer.cs">
+      <DependentUpon>AjouterUtilisateur.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\Connexion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\Connexion.Designer.cs">
+      <DependentUpon>Connexion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\FormPopupDossier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\FormPopupDossier.Designer.cs">
+      <DependentUpon>FormPopupDossier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\GestionAudience.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\GestionAudience.Designer.cs">
+      <DependentUpon>GestionAudience.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\GestionClients.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\GestionClients.Designer.cs">
+      <DependentUpon>GestionClients.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\GestionDocument.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\GestionDocument.Designer.cs">
+      <DependentUpon>GestionDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\GestionDossier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\GestionDossier.Designer.cs">
+      <DependentUpon>GestionDossier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\Facturer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\Facturer.Designer.cs">
+      <DependentUpon>Facturer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\ModifierAudience.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\ModifierAudience.Designer.cs">
+      <DependentUpon>ModifierAudience.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\ModifierDossier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\ModifierDossier.Designer.cs">
+      <DependentUpon>ModifierDossier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\Payer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\Payer.Designer.cs">
+      <DependentUpon>Payer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModernSidebarControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ModernSidebarControl.Designer.cs">
+      <DependentUpon>ModernSidebarControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\VoirAudience.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\VoirAudience.Designer.cs">
+      <DependentUpon>VoirAudience.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\VoirDocument.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\VoirDocument.Designer.cs">
+      <DependentUpon>VoirDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\VoirDossier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\VoirDossier.Designer.cs">
+      <DependentUpon>VoirDossier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\VoirClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\VoirClient.Designer.cs">
+      <DependentUpon>VoirClient.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ui\VoirFacture.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ui\VoirFacture.Designer.cs">
+      <DependentUpon>VoirFacture.cs</DependentUpon>
+    </Compile>
+    <Compile Include="utils\Session.cs" />
+    <Compile Include="utils\UtilsFonction.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ui\Accueil.resx">
+      <DependentUpon>Accueil.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\AccueilSecretaire.resx">
+      <DependentUpon>AccueilSecretaire.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\AjouterUtilisateur.resx">
+      <DependentUpon>AjouterUtilisateur.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\Connexion.resx">
+      <DependentUpon>Connexion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\GestionAudience.resx">
+      <DependentUpon>GestionAudience.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\GestionClients.resx">
+      <DependentUpon>GestionClients.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\GestionDocument.resx">
+      <DependentUpon>GestionDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\GestionDossier.resx">
+      <DependentUpon>GestionDossier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\Facturer.resx">
+      <DependentUpon>Facturer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\ModifierAudience.resx">
+      <DependentUpon>ModifierAudience.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\ModifierDossier.resx">
+      <DependentUpon>ModifierDossier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\Payer.resx">
+      <DependentUpon>Payer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModernSidebarControl.resx">
+      <DependentUpon>ModernSidebarControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\VoirAudience.resx">
+      <DependentUpon>VoirAudience.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\VoirClient.resx">
+      <DependentUpon>VoirClient.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\VoirDocument.resx">
+      <DependentUpon>VoirDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\VoirDossier.resx">
+      <DependentUpon>VoirDossier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ui\VoirFacture.resx">
+      <DependentUpon>VoirFacture.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="images\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
